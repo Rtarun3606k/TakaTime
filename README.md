@@ -217,6 +217,27 @@ TakaTime is cross-platform and editor-agnostic. All plugins share the same core 
 </div>
 
 ---
+## Project Structure
+
+```text
+TakaTime/
+├── cmd/                       # Entry points for Go binaries (dashboard, report, upload, export)
+├── internal/                  # Core backend logic, database sync, language detection & TUI
+├── jetbrains/                 # JetBrains IDE plugin source code (Kotlin)
+├── lua/taka-time/             # Neovim plugin core modules (Lua)
+├── plugin/                    # Neovim plugin initialization script
+├── vscodePlugin/Takatime/     # VS Code and Antigravity extension source (JavaScript)
+├── docs/                      # Interactive Web Theme Generator & GitHub Pages site
+├── public/                    # Generated weekly report charts and stats images
+├── CONTRIBUTING.md            # Guidelines for contributing to the project
+├── INSTALL.md                 # Detailed installation instructions
+├── THEMES.md                  # Visual gallery of the 18 built-in dashboard themes
+├── go.mod                     # Go module dependencies
+└── README.md                  # Project overview and documentation
+```
+
+---
+
 
 ## Contributors & Community
 
