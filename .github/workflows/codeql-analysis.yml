@@ -43,7 +43,7 @@ jobs:
         if: matrix.language == 'java-kotlin'
         uses: actions/setup-java@v4
         with:
-          java-version: '17' # Use '21' if your jetbrains/build.gradle.kts targets JVM 21
+          java-version: '21'
           distribution: 'temurin'
 
       - name: Initialize CodeQL
@@ -54,7 +54,7 @@ jobs:
 
       - name: Build JetBrains Plugin (Kotlin)
         if: matrix.language == 'java-kotlin'
-        working-directory: jetbrains
+        working-directory: jetbrains/Takatime
         shell: bash
         run: |
           chmod +x gradlew
