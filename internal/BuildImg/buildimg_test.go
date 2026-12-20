@@ -4,7 +4,6 @@ import (
 	"os"
 	"testing"
 	"time"
-
 	"github.com/Rtarun3606k/TakaTime/internal/types"
 	"github.com/fogleman/gg"
 )
