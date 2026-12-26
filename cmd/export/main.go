@@ -11,8 +11,8 @@ import (
 
 	exporter "github.com/Rtarun3606k/TakaTime/internal/Exporter"
 	"github.com/Rtarun3606k/TakaTime/internal/db"
-	"github.com/Rtarun3606k/TakaTime/internal/types"
 	"github.com/Rtarun3606k/TakaTime/internal/debugger"
+	"github.com/Rtarun3606k/TakaTime/internal/types"
 )
 
 // dateLayout is the format accepted by --from and --to flags.
@@ -20,18 +20,18 @@ const dateLayout = "2006-01-02"
 
 func main() {
 	// -- Initialize debugger ---------------------------------------------------------
-	err := debugger.SetupLog()
+	logFile, err := debugger.SetupLog()
 	if err != nil {
 		log.Fatalf("error: failed to initialize debugger: %v", err)
 	}
-
+	defer logFile.Close()
 
 	// ── Flags ──────────────────────────────────────────────────────────────────
-	uri     := flag.String("uri", "", "MongoDB connection URI (falls back to $MONGO_URI)")
-	format  := flag.String("format", "csv", "Output format: csv | json")
+	uri := flag.String("uri", "", "MongoDB connection URI (falls back to $MONGO_URI)")
+	format := flag.String("format", "csv", "Output format: csv | json")
 	fromStr := flag.String("from", "", "Start date inclusive, YYYY-MM-DD (optional)")
-	toStr   := flag.String("to", "", "End date inclusive, YYYY-MM-DD (optional)")
-	output  := flag.String("output", "", "Output file path (default: stdout)")
+	toStr := flag.String("to", "", "End date inclusive, YYYY-MM-DD (optional)")
+	output := flag.String("output", "", "Output file path (default: stdout)")
 	version := flag.Bool("version", false, "Print version and exit")
 	flag.Parse()
 

@@ -40,10 +40,11 @@ func TestSetupLog(t *testing.T) {
 	tempDir := setupIsolatedEnv(t)
 
 	// Run the function
-	err := SetupLog()
+	file, err := SetupLog()
 	if err != nil {
 		t.Fatalf("SetupLog() unexpected error: %v", err)
 	}
+	defer file.Close()
 
 	// 1. Verify the directory and file were actually created
 	expectedLogPath := filepath.Join(tempDir, ".takatime", "debug-logs.log")
@@ -104,4 +105,3 @@ func TestSetupDashboardLog(t *testing.T) {
 		t.Errorf("Log file did not contain the expected test message. Got:\n%s", contentStr)
 	}
 }
-
