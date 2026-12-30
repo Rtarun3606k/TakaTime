@@ -116,16 +116,19 @@ func Flush(uploadFunc func(batch []types.LogEntry) error, db *sql.DB) bool {
 	}
 
 	// 3. SUCCESS: Delete these specific IDs
-	deleteBatch(ids, db)
+	if err := deleteBatch(ids, db); err != nil {
+		log.Printf("Failed to delete synced logs: %v", err)
+		return false
+	}
 	log.Printf("Synced & Cleaned %d logs.", len(batch))
 
 	// Return true to say "We processed a batch, maybe check if there is more?"
 	return true
 }
 
-func deleteBatch(ids []int, db *sql.DB) {
+func deleteBatch(ids []int, db *sql.DB) error {
 	if len(ids) == 0 {
-		return
+		return nil
 	}
 
 	placeholders := make([]string, len(ids))
@@ -138,8 +141,9 @@ func deleteBatch(ids []int, db *sql.DB) {
 	query := fmt.Sprintf("DELETE FROM offline_logs WHERE id IN (%s)", strings.Join(placeholders, ","))
 	_, err := db.Exec(query, args...)
 	if err != nil {
-		log.Printf("Failed to delete synced logs: %v", err)
+		return err
 	}
+	return nil
 }
 
 func SyncQueue(mongoURI string, db *sql.DB) {

@@ -35,10 +35,11 @@ func main() {
 	}
 
 	// setup debugger logs
-	err := debugger.SetupLog()
+	logFile, err := debugger.SetupLog()
 	if err != nil {
 		log.Panic("Failed to initialize logger: ", err)
 	}
+	defer logFile.Close()
 
 	if *language != types.UnknownLanguage {
 		log.Println("The flag language is deprecated. The lang now is detected from the file. Lang provided:", *language)

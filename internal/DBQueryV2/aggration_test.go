@@ -49,6 +49,14 @@ func TestCalculateTrueDuration(t *testing.T) {
 			},
 			expected: 120,
 		},
+		{
+			name: "non-positive durations ignored",
+			logs: []LogTime{
+				{Timestamp: base, Duration: 0},
+				{Timestamp: base.Add(time.Second), Duration: -30},
+			},
+			expected: 0,
+		},
 	}
 
 	for _, tt := range tests {

@@ -2,6 +2,7 @@ package db
 
 import (
 	"context"
+	"fmt"
 	"log"
 	"time"
 
@@ -21,14 +22,12 @@ func ConnectToDataBase(uri string) (*mongo.Client, error) {
 	var err error
 	Client, err = mongo.Connect(opts)
 	if err != nil {
-		log.Fatal("Error creating client:", err)
-		return Client, err
+		return nil, fmt.Errorf("error creating MongoDB client: %w", err)
 	}
 
 	// Ping is the safest way to check.
 	if err := Client.Ping(ctx, nil); err != nil {
-		log.Fatal("Could not ping MongoDB:", err)
-		return Client, err
+		return nil, fmt.Errorf("could not ping MongoDB: %w", err)
 	}
 
 	log.Println("Connected to the database successfully!")

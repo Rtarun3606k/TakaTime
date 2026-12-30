@@ -239,6 +239,9 @@ func calculateTrueDuration(logs []LogTime) float64 {
 
 	var ranges []TimeRange
 	for _, l := range logs {
+		if l.Duration <= 0 {
+			continue
+		}
 		end := l.Timestamp.Unix()
 		start := end - int64(l.Duration)
 		ranges = append(ranges, TimeRange{Start: start, End: end})

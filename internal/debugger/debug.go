@@ -6,12 +6,12 @@ import (
 	"path/filepath"
 )
 
-func SetupLog() error {
+func SetupLog() (*os.File, error) {
 	// 1. Get Home Dir
 	homeDirLocation, err := os.UserHomeDir()
 	if err != nil {
 		log.Printf("Error getting user home directory: %v", err)
-		return err
+		return nil, err
 	}
 
 	// 2. Construct Paths
@@ -21,7 +21,7 @@ func SetupLog() error {
 	// 3. Ensure Directory Exists
 	if err := os.MkdirAll(logDir, 0755); err != nil {
 		log.Printf("Error creating log directory: %v", err)
-		return err
+		return nil, err
 	}
 
 	// 4. Open/Create File
@@ -30,14 +30,14 @@ func SetupLog() error {
 	file, err := os.OpenFile(logPath, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
 	if err != nil {
 		log.Printf("Error opening log file: %v", err)
-		return err
+		return nil, err
 	}
 
 	// 5. Hook up standard logger
 	log.SetOutput(file)
 	log.SetFlags(log.Ldate | log.Ltime | log.Lshortfile)
 
-	return nil
+	return file, nil
 }
 
 // debugger logging frog dashboard
